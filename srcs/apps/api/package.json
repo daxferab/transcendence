@@ -4,9 +4,9 @@
 	"type": "module",
 	"scripts": {
 		"generate": "prisma generate",
-  	"start": "node --import tsx src/server.ts",
-  	"typecheck": "tsc --noEmit",
-  	"lint": "oxlint"
+  		"start": "node --import tsx src/server.ts",
+  		"typecheck": "tsc --noEmit",
+  		"lint": "oxlint"
   },
 	"dependencies": {
 		"@prisma/adapter-pg": "^7.10.1",

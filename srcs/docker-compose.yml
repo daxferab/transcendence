@@ -43,9 +43,10 @@ services:
 
   api:
     container_name: transcendence_backend
+    env_file: .env
     build:
-      context: ./apps/api
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: apps/api/Dockerfile
     networks:
       - transcendence_network
     depends_on:

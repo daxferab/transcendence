@@ -2,22 +2,26 @@
 FROM node:24-alpine
 
 # 2. Set the working directory inside the container
-WORKDIR /usr/src/app
+WORKDIR /app
 
-# # 3. Copy package manifests first to leverage Docker layer caching
-# COPY package*.json ./
+# Copy packages first (cache optimization)
+COPY package*.json ./
+COPY apps/api/package*.json ./apps/api/
+#uncomment once packages/shared exists:
+#	COPY packages/shared/package*.json ./packages/shared/
 #
-# # 4. Install all dependencies (including devDependencies for TypeScript compilation)
-# RUN npm ci
+# # 4. Install all dependencies
+# from /app/apps/api/package-lock.json
+RUN npm ci -w api
 #
 # # 5. Copy the rest of the source code
-# COPY . .
-#
-# # 6. Build the production TypeScript bundle
-# RUN npm run build
+COPY apps/api/ apps/api/
+
+WORKDIR /app/apps/api
+# Genera el codigo de cliente prisma que src/lib/prisma.ts importará
+RUN npm run generate
 
 # 7. Document the backend listening port
 EXPOSE 3000
 
-# # 8. Start the NestJS application
-# CMD ["npm", "run", "start:prod"]
+CMD ["node", "src/server.ts"]
