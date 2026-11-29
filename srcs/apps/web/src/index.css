@@ -18,3 +18,9 @@
     /* Typography */
     --font-mono: "Google sans code", monospace;
 }
+
+@layer base {
+  body {
+    @apply bg-primary-200 font-mono;
+  }
+}
