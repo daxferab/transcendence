@@ -11,6 +11,8 @@ x-logging: &default-logging
 services:
 # -------------------------------- NGINX
   nginx:
+    depends_on:
+      - api
     container_name: transcendence_frontend
     build:
       context: .
