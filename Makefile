@@ -42,9 +42,7 @@ down:
 c: clean
 clean:
 	-docker compose -f $(COMPOSE_PATH) down -v --remove-orphans
-	-docker volume rm $(PROJECT_NAME)_pgdata 2>/dev/null
-	-docker network rm $(PROJECT_NAME)_transcendence_net 2>/dev/null
-	-docker rmi -f $(PROJECT_NAME)-api:latest $(PROJECT_NAME)-nginx:latest 2>/dev/null
+	-docker rmi -f $(PROJECT_NAME)-api:latest $(PROJECT_NAME)-nginx:latest
 
 .PHONY: r re
 r: re
