@@ -18,7 +18,7 @@ services:
     ports:
        - "443:80"
     networks:
-      - transcendence_network
+      - network
     logging: *default-logging
 
 # -------------------------------- DATABASE (PostreSQL)
@@ -30,7 +30,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
     networks:
-      - transcendence_network
+      - network
     healthcheck:
         test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
         interval: 5s
@@ -47,7 +47,7 @@ services:
       context: ./apps/api
       dockerfile: Dockerfile
     networks:
-      - transcendence_network
+      - network
     depends_on:
       db:
         condition: service_healthy
@@ -60,5 +60,5 @@ volumes:
 #---------------------------------- NETWORKS -----------------------------------
 
 networks:
-  transcendence_network:
+  network:
     driver: bridge
