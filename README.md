@@ -25,3 +25,13 @@ Create a .env file in /srcs with the same variables as .env.example (or change .
 [i18n guide](https://dev.to/myogeshchavan97/how-to-build-multi-language-react-apps-with-internationalization-i18n-1o2d)\
 [FreeCodeCamp](https://www.freecodecamp.org/)\
 [SSL encryption with mkcert](https://computingforgeeks.com/creating-locally-trusted-ssl-certificates-using-mkcert/)\
+## nginx
+### official doc:
+- [Enbedded Variables](https://nginx.org/en/docs/http/ngx_http_core_module.html#variables)
+- [Proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass)
+## Fastify
+- [Getting-Started](https://fastify.dev/docs/latest/Guides/Getting-Started/)
+- [trustProxy](https://fastify.dev/docs/latest/Reference/Server/#:~:text=trustProxy)
+## Prisma
+### [quickstart](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql)
+- [instantiate prisma client](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql#7-instantiate-prisma-client)
