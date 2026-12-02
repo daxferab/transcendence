@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import Button from "../components/Button";
 
 function AuthScreen() {
   const { t } = useTranslation();
@@ -25,6 +26,9 @@ function AuthScreen() {
           >
             {t("auth.login.submit")}
           </button>
+          <Button variant="orange" onClick={() => alert("hey")}>
+            Click me!
+          </Button>
         </form>
       </div>
     </div>
