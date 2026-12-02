@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-    /* Colors */
-    --color-primary-200: #1A1C1B; /* Black. Background, some buttons and main texts*/
-    --color-primary-100: #3B3635; /* Dark gray. Less important texts */
+  /* Colors */
+  --color-primary-200: #1a1c1b; /* Black. Background, some buttons and main texts*/
+  --color-primary-100: #3b3635; /* Dark gray. Less important texts */
 
-    --color-secondary: #DBD8D3; /* White. Cards */
+  --color-secondary: #dbd8d3; /* White. Cards */
 
-    --color-placeholder: #C0BBB7; /* Light gray. Placeholder */
-    
-    --color-accent-500: #FC6607; /* Orange. Accent */
-    --color-accent-400: #FF7D2B;
-    --color-accent-300: #FF9653;
-    --color-accent-200: #FFA66E;
-    --color-accent-100: #FFB688;
+  --color-placeholder: #c0bbb7; /* Light gray. Placeholder */
 
-    /* Typography */
-    --font-mono: "Google sans code", monospace;
+  --color-accent-500: #fc6607; /* Orange. Accent */
+  --color-accent-400: #ff7d2b;
+  --color-accent-300: #ff9653;
+  --color-accent-200: #ffa66e;
+  --color-accent-100: #ffb688;
+
+  /* Typography */
+  --font-mono: "Google sans code", monospace;
 }
 
 @layer base {
