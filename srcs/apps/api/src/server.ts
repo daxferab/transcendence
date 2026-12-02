@@ -7,7 +7,8 @@ import Fastify from 'fastify'
 import { prisma } from './lib/prisma.ts' // AÑADIDO
 
 const fastify = Fastify({
-  logger: true
+  logger: true,
+  trustProxy: true //  niginch hizo X-Forwarded-For $remote_addr;
 })
 
 // CommonJs

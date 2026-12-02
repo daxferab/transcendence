@@ -32,6 +32,7 @@ Create a .env file in /srcs with the same variables as .env.example (or change .
 ## Fastify
 - [Getting-Started](https://fastify.dev/docs/latest/Guides/Getting-Started/)
 - [trustProxy](https://fastify.dev/docs/latest/Reference/Server/#:~:text=trustProxy)
+- [Recomendations for nginx](https://fastify.dev/docs/latest/Guides/Recommendations/#nginx)
 ## Prisma
 ### [quickstart](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql)
 - [instantiate prisma client](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql#7-instantiate-prisma-client)
