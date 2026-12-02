@@ -48,15 +48,19 @@ clean:
 r: re
 re: clean all
 
+.PHONY: dev
+dev:
+	npm run dev --prefix srcs/apps/web
+
 .PHONY: bf bash_frontend
 bf: bash_frontend
 bash_frontend:
-	docker exec -it transcendence_frontend bash
+	docker exec -it transcendence_frontend sh
 
 .PHONY: bd bash_db
 bd: bash_db
 bash_db:
-	docker exec -it transcendence_db bash
+	docker exec -it transcendence_db sh
 
 .PHONY: psq
 psq:
