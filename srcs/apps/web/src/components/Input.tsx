@@ -5,8 +5,8 @@ const base =
   rounded-lg border-2 border-accent-200 \
   focus:outline-4 focus:-outline-offset-3 focus:outline-accent-500";
 
-function Button({ className = "", ...attributes }: ComponentProps<"input">) {
+function Input({ className = "", ...attributes }: ComponentProps<"input">) {
   return <input className={`${base} ${className}`} {...attributes} />;
 }
 
-export default Button;
+export default Input;

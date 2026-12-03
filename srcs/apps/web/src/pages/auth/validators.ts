@@ -1,5 +1,5 @@
 export function isValidEmail(email: string): boolean {
-  console.log('validating:', email);
+  console.log("validating:", email);
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
