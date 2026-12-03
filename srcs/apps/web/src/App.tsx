@@ -1,7 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./utils/i18n";
 
-import AuthScreen from "./pages/AuthScreen";
+import AuthScreen from "./pages/auth/AuthScreen";
 import Dashboard from "./pages/Dashboard";
 import TimerSession from "./pages/TimerSession";
 import PageNotFound from "./pages/PageNotFound";
