@@ -5,16 +5,16 @@ import { useState } from "react";
 
 import { isValidEmail, isValidPassword } from "./validators";
 
-const { t } = useTranslation();
-
-// Email and password validation
-const [email, setEmail] = useState('');  
-const emailError = email !== '' && !isValidEmail(email) ? 'Invalid email' : '';
-
-const [password, setPassword] = useState('');  
-const passwordError = password !== '' && !isValidPassword(password) ? 'Invalid password' : '';
-
 function AuthScreen() {
+  const { t } = useTranslation();
+
+  // Email and password validation
+  const [email, setEmail] = useState('');  
+  const emailError = email !== '' && !isValidEmail(email) ? 'Invalid email' : '';
+  
+  const [password, setPassword] = useState('');  
+  const passwordError = password !== '' && !isValidPassword(password) ? 'Invalid password' : '';
+ 
   return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="bg-secondary w-80 rounded-4xl p-8">

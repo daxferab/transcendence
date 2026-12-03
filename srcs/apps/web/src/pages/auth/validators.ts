@@ -1,6 +1,6 @@
 export function isValidEmail(email: string): boolean {
-  if (email == "")
-    return true;
+  console.log('validating:', email);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
 export function isValidPassword(password: string): boolean {
