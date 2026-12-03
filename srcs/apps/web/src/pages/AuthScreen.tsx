@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import Title from "../components/Title";
 import Button from "../components/Button";
 
 function AuthScreen() {
@@ -6,9 +7,7 @@ function AuthScreen() {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <div className="bg-secondary w-80 rounded-4xl p-8">
-        <h1 className="text-2xl text-center mb-6 font-extrabold">
-          {t("app.name")}
-        </h1>
+        <Title>{t("app.name")}</Title>
         <form className="space-y-4">
           <input
             type="text"
