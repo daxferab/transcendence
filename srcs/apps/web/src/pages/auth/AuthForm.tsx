@@ -35,7 +35,7 @@ function AuthForm()
         {passwordError && <p className="text-accent-500 text-sm">{passwordError}</p>}
         {isRegister && <Input type="password" placeholder={t("auth.repeatpassword")} />}
         <Button type="submit" className="w-full">{isRegister ? t("auth.register.submit") : t("auth.login.submit")}</Button>
-        <p className="block text-center"> - or - </p>
+        <p className="block text-center"> - {t("auth.or")} - </p>
         <Button variant="black" className="">
           <GithubLogoIcon size="25"/>
         </Button>
