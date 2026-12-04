@@ -6,8 +6,8 @@ function Footer()
 
   return (
     <footer className="flex w-full text-secondary font-bold p-4 justify-center gap-20">
-      <a>{t("footer.terms")}</a>
-      <a>{t("footer.policy")}</a>
+      <a className="cursor-pointer">{t("footer.terms")}</a>
+      <a className="cursor-pointer">{t("footer.policy")}</a>
     </footer>
   )
 }
