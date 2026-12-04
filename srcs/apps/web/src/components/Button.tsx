@@ -11,8 +11,8 @@ const colors = {
   black: "bg-primary-200 hover:bg-primary-100 focus:bg-primary-100 focus:outline-primary-500",
 };
 
-function Button({ className = "", variant = "orange", ...attributes }: ButtonProps) {
-  return <button className={`${base} ${colors[variant]} ${className}`} {...attributes} />;
+function Button({ className = "", variant = "orange", ...children }: ButtonProps) {
+  return <button className={`${base} ${colors[variant]} ${className}`} {...children} />;
 }
 
 export default Button;

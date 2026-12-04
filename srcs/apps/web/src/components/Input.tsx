@@ -5,8 +5,8 @@ const base =
   rounded-full border-2 border-accent-200 \
   focus:outline-4 focus:-outline-offset-3 focus:outline-accent-500";
 
-function Input({ className = "", ...attributes }: ComponentProps<"input">) {
-  return <input className={`${base} ${className}`} {...attributes} />;
+function Input({ className = "", ...children }: ComponentProps<"input">) {
+  return <input className={`${base} ${className}`} {...children} />;
 }
 
 export default Input;
