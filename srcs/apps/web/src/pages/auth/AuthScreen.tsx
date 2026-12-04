@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import Button from "../../components/Button";
 import Title from "../../components/Title";
 import Input from "../../components/Input";
+import Card from "../../components/Card";
 import { useState } from "react";
 
 import { isValidEmail, isValidPassword } from "./validators";
@@ -23,7 +24,7 @@ function AuthScreen() {
 
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="bg-secondary w-80 rounded-4xl p-8">
+      <Card>
         <Title>{t("app.name")}</Title>
         <form className="space-y-4">
           <Button type="button" onClick={() => setMode(isRegister ? "login" : "register")}>Switch</Button>
@@ -39,7 +40,7 @@ function AuthScreen() {
             <GithubLogoIcon size="25"/>
           </Button>
         </form>
-      </div>
+      </Card>
     </div>
   );
 }
