@@ -25,7 +25,7 @@ function AuthScreen() {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <Card>
-        <Title>{t("app.name")}</Title>
+        <Title className="block text-center">{t("app.name")}</Title>
         <form className="space-y-4">
           <Button type="button" onClick={() => setMode(isRegister ? "login" : "register")}>Switch</Button>
           {isRegister && <Input type="text" placeholder={t("auth.username")} />}
