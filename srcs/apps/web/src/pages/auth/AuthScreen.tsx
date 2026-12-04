@@ -5,6 +5,7 @@ import Input from "../../components/Input";
 import { useState } from "react";
 
 import { isValidEmail, isValidPassword } from "./validators";
+import { GithubLogoIcon } from "@phosphor-icons/react/dist/ssr";
 
 function AuthScreen() {
   const { t } = useTranslation();
@@ -32,7 +33,11 @@ function AuthScreen() {
           <Input type="password" placeholder={t("auth.password")} value={password} onChange={(e) => setPassword(e.target.value)} />
           {passwordError && <p className="text-accent-500 text-sm">{passwordError}</p>}
           {isRegister && <Input type="password" placeholder={t("auth.repeatpassword")} />}
-          <Button type="submit">{isRegister ? t("auth.register.submit") : t("auth.login.submit")}</Button>
+          <Button type="submit" className="w-full">{isRegister ? t("auth.register.submit") : t("auth.login.submit")}</Button>
+          <p className="block text-center"> - or - </p>
+          <Button variant="black" className="">
+            <GithubLogoIcon size="25"/>
+          </Button>
         </form>
       </div>
     </div>
