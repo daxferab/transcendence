@@ -24,6 +24,10 @@ export default {
       "auth.email": "email",
       "auth.password": "password",
       "auth.repeatpassword": "repeat password",
+      "auth.or": "or",
+
+      "footer.terms": "Terms of Service",
+      "footer.policy": "Privacy Policy",
 
       "404.notfound": "404 Page Not Found",
       "404.return": "Return Home",
