@@ -3,10 +3,7 @@ import { useState } from "react";
 
 import { isValidEmail, isValidPassword } from "./validators";
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/ssr";
-import Button from "../../components/Button";
-import Title from "../../components/Title";
-import Input from "../../components/Input";
-import Card from "../../components/Card";
+import { Button, Title, Input, Card } from "../../components/atoms";
 
 function AuthForm()
 {
