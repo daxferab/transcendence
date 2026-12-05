@@ -4,13 +4,14 @@
 	"type": "module",
 	"scripts": {
 		"generate": "prisma generate",
-  		"start": "node --import tsx src/server.ts",
-  		"typecheck": "tsc --noEmit",
-  		"lint": "oxlint"
-  },
+		"start": "node --import tsx src/server.ts",
+		"typecheck": "tsc --noEmit",
+		"lint": "oxlint"
+	},
 	"dependencies": {
 		"@prisma/adapter-pg": "^7.10.1",
-  	"@prisma/client": "^7.10.1",
+		"@prisma/client": "^7.10.1",
+		"@transcendence/shared": "^1.0.0",
 		"fastify": "^5.12.8",
 		"pg": "^8.23.1",
 		"tsx": "^4.23.15"
