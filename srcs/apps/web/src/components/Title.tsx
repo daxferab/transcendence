@@ -1,4 +1,4 @@
-const base = "text-4xl mb-6 font-extrabold";
+const base = "mb-6 font-extrabold";
 
 function Title({ className = "", ...children }) {
   return <h1 className={`${base} ${className}`} {...children} />;

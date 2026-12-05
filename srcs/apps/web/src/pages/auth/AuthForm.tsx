@@ -25,7 +25,7 @@ function AuthForm()
 
   return (
     <Card className="w-1/4 min-w-100">
-      <Title className="block text-center">{t("app.name")}</Title>
+      <Title className="block text-center text-5xl">{t("app.name")}</Title>
       <form className="space-y-4">
         <Button type="button" onClick={() => setMode(isRegister ? "login" : "register")}>Switch</Button>
         {isRegister && <Input type="text" placeholder={t("auth.username")} />}
