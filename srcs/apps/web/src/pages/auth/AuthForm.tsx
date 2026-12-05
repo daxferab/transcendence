@@ -24,7 +24,7 @@ function AuthForm()
   const passwordError = password !== "" && !isValidPassword(password) ? "Invalid password" : "";
 
   return (
-    <Card>
+    <Card className="w-1/4 min-w-100">
       <Title className="block text-center">{t("app.name")}</Title>
       <form className="space-y-4">
         <Button type="button" onClick={() => setMode(isRegister ? "login" : "register")}>Switch</Button>
