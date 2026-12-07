@@ -1,14 +1,15 @@
 import { useTranslation } from "react-i18next";
+import { Card } from "../components/atoms";
 
 function Profile() {
   const { t } = useTranslation();
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="bg-secondary w-80 rounded-4xl p-8">
-        <h1 className="text-2xl text-center mb-6 font-extrabold">
-          {t("profile.title")}
-        </h1>
-      </div>
+    <div className="flex items-center justify-center">
+      <Card className="w-1/4 min-w-100 max-w-xl">
+          <h1 className="block text-center text-5xl">
+            {t("profile.title")}
+          </h1>
+      </Card>
     </div>
   );
 }
