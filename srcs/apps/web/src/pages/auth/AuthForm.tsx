@@ -22,8 +22,9 @@ function AuthForm()
 
   return (
     <Card className="w-1/4 min-w-100 max-w-xl">
-      <Title className="block text-center text-5xl">{t("app.name")}</Title>
-      <form className="space-y-4">
+      <Title className="block text-center text-5xl mb-10">{t("app.name")}</Title>
+      
+      <form className="space-y-4 flex flex-col items-center">
         <Button type="button" onClick={() => setMode(isRegister ? "login" : "register")}>Switch</Button>
         {isRegister && <Input type="text" placeholder={t("auth.username")} />}
         <Input type="email" placeholder={t("auth.email")} value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -37,6 +38,7 @@ function AuthForm()
           <GithubLogoIcon size="25"/>
         </Button>
       </form>
+
     </Card>
   )
 }
