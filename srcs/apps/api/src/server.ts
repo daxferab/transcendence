@@ -25,6 +25,15 @@ fastify.get('/api/health', async (request, reply) => {
   }
 })
 
+//solo para pruebas
+fastify.all('/api/health/eco', async (request) => {
+	return { 
+		metodo: request.method,
+		cabeceras: request.headers,
+		cuerpo: request.body
+		}
+})
+
 const start = async () => {
   try {
     await fastify.listen({ port: 3000, host: '0.0.0.0' })
