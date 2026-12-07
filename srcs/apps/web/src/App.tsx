@@ -1,6 +1,9 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./utils/i18n";
 
+import BaseLayout from "./layouts/BaseLayout";
+import AppLayout from "./layouts/AppLayout";
+
 import AuthScreen from "./pages/auth/AuthScreen";
 import Dashboard from "./pages/Dashboard";
 import TimerSession from "./pages/TimerSession";
@@ -12,15 +15,25 @@ import Leaderboard from "./pages/Leaderboard";
 import Achievements from "./pages/Achievements";
 
 const route = createBrowserRouter([
-  { path: "/", element: <AuthScreen /> },
-  { path: "/dashboard", element: <Dashboard /> },
-  { path: "/dashboard/session", element: <TimerSession /> },
-  { path: "/profile", element: <Profile /> },
-  { path: "/profile/edit", element: <EditProfile /> },
-  { path: "/friends", element: <FriendsList /> },
-  { path: "/leaderboard", element: <Leaderboard /> },
-  { path: "/achievements", element: <Achievements /> },
-  { path: "*", element: <PageNotFound /> },
+  {
+    element: <BaseLayout />,
+    children: [
+      { path: "/", element: <AuthScreen /> },
+      {
+        element: <AppLayout />,
+        children: [
+          { path: "/dashboard", element: <Dashboard /> },
+          { path: "/dashboard/session", element: <TimerSession /> },
+          { path: "/profile", element: <Profile /> },
+          { path: "/profile/edit", element: <EditProfile /> },
+          { path: "/friends", element: <FriendsList /> },
+          { path: "/leaderboard", element: <Leaderboard /> },
+          { path: "/achievements", element: <Achievements /> },
+        ]
+      },
+      { path: "*", element: <PageNotFound /> }
+    ]
+  }
 ]);
 
 function App() {
