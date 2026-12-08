@@ -11,3 +11,140 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  username     String   @unique
+  passwordHash String?
+  level        Int      @default(1)
+  xp           Int      @default(0)
+  locale       String   @default("en")
+  timezone     String   @default("UTC")
+  avatarPath   String?
+  achievement  String[]
+
+  session          Session[]
+  focusSession     FocusSession[]
+  activeTimers     ActiveTimer?
+  friendAsZipi     Friendship[]      @relation("FriendshipZipi")
+  friendAsZape     Friendship[]      @relation("FriendshipZape")
+  tasks            Task[]
+  userAchievements UserAchievement[]
+  dataRequests     DataRequest[]
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  tokenHash String   @unique
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum FocusStatus {
+  ACTIVE
+  COMPLETED
+  ABANDONED
+}
+
+model FocusSession {
+  id             Int         @id @default(autoincrement())
+  status         FocusStatus
+  startedAt      DateTime    @default(now())
+  endedAt        DateTime?
+  plannedSeconds Int
+  actualSeconds  Int         @default(0)
+  userId         Int
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  activeTimer ActiveTimer?
+}
+
+model ActiveTimer {
+  userId    Int      @id
+  sessionId Int      @unique
+  endsAt    DateTime
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fSession FocusSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+}
+
+model Task {
+  id       Int       @id @default(autoincrement())
+  title    String
+  done     Boolean   @default(false)
+  doneAt   DateTime?
+  position Int
+  userId   Int
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum FriendshipStatus {
+  PENDING
+  ACCEPTED
+}
+
+// Importante: siempre creamos la tabla de tal manera que zipiUserId < zapeUserId
+// de otra manera podriamos tener dos lineas en friendship para el msmo par de amigos
+model Friendship {
+  id          Int              @id @default(autoincrement())
+  zipiUserId  Int
+  zapeUserId  Int
+  requesterId Int
+  status      FriendshipStatus @default(PENDING)
+
+  zipi User @relation(name: "FriendshipZipi", fields: [zipiUserId], references: [id], onDelete: Cascade)
+  zape User @relation(name: "FriendshipZape", fields: [zapeUserId], references: [id], onDelete: Cascade)
+
+  @@unique([zipiUserId, zapeUserId])
+}
+
+model Achievement {
+  id       Int    @id @default(autoincrement())
+  code     String @unique
+  xpReward Int
+  icon     String
+
+  usuarios UserAchievement[]
+}
+
+model UserAchievement {
+  userId        Int
+  achievementId Int
+  unlockedAt    DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id])
+
+  @@id([userId, achievementId])
+}
+
+enum DataRequestType {
+  EXPORT
+  DELETE
+}
+
+enum DataRequestStatus {
+  PENDING
+  CONFIRMED
+  // más valores según el flujo exacto que decida el equipo
+}
+
+model DataRequest {
+  id        Int               @id @default(autoincrement())
+  type      DataRequestType
+  status    DataRequestStatus
+  tokenHash String            @unique
+  expiresAt DateTime
+  userId    Int
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
+// PENDIENTE:	tabla notifications
+//				tabla OAuthAccount
