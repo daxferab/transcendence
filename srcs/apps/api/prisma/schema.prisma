@@ -22,7 +22,6 @@ model User {
   locale       String   @default("en")
   timezone     String   @default("UTC")
   avatarPath   String?
-  achievement  String[]
 
   session          Session[]
   focusSession     FocusSession[]
