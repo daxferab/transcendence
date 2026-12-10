@@ -13,14 +13,14 @@ datasource db {
 }
 
 model User {
-  id           Int      @id @default(autoincrement())
-  email        String   @unique
-  username     String   @unique
+  id           Int     @id @default(autoincrement())
+  email        String  @unique
+  username     String  @unique
   passwordHash String?
-  level        Int      @default(1)
-  xp           Int      @default(0)
-  locale       String   @default("en")
-  timezone     String   @default("UTC")
+  level        Int     @default(1)
+  xp           Int     @default(0)
+  locale       String  @default("en")
+  timezone     String  @default("UTC")
   avatarPath   String?
 
   session          Session[]
@@ -57,9 +57,10 @@ model FocusSession {
   actualSeconds  Int         @default(0)
   userId         Int
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   activeTimer ActiveTimer?
+
+  @@index([userId, startedAt])
 }
 
 model ActiveTimer {
@@ -130,7 +131,6 @@ enum DataRequestType {
 enum DataRequestStatus {
   PENDING
   CONFIRMED
-  // más valores según el flujo exacto que decida el equipo
 }
 
 model DataRequest {
@@ -143,7 +143,6 @@ model DataRequest {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
-
 
 // PENDIENTE:	tabla notifications
 //				tabla OAuthAccount
