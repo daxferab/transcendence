@@ -12,6 +12,7 @@ export const notificationTypeSchema = z.enum([
   //xp earned??
   'FRIEND_REQUEST_RECEIVED',
   'FRIEND_REQUEST_ACCEPTED',
+  //friend rejected??
   'PROFILE_UPDATED',
 ]);
 

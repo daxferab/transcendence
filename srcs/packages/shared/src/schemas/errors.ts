@@ -28,8 +28,6 @@ export const apiErrorCodeSchema = z.enum([
   'INVALID_NOTIFICATION',
 ]);
 
-// Comprueba que la respuesta del backend tenga el formato acordado.
-// No decide cuándo ocurre el error ni qué estado HTTP debe usar.
 export const apiErrorResponseSchema = z.object({
   error: apiErrorCodeSchema,
 }).strict();

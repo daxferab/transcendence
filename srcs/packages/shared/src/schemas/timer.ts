@@ -3,38 +3,23 @@ import
 {
     idSchema,
     isoDateTimeSchema,
-    focusCategorySchema,
-    timerKindSchema,
+    timerDurationSecondsSchema,
 } from './common.js';
 
-const focusTimerStartSchema = z.object({
-  kind: z.literal('FOCUS'),
-  plannedSeconds: z.number().int().min(10 * 60).max(90 * 60),
-  category: focusCategorySchema,
-}).strict(); //importante para no permintir más campos
-
-const breakTimerStartSchema = z.object({
-  kind: z.literal('BREAK'),
-  plannedSeconds: z.number().int().min(5 * 60).max(30 * 60),
-}).strict(); //importante para no permintir más campos
-
-// unifico en un solo esquema para iniciar tempo:
-export const startTimerRequestSchema = z.discriminatedUnion('kind', [
-  focusTimerStartSchema,
-  breakTimerStartSchema,
-]);
+export const startTimerRequestSchema = z.object({
+  plannedSeconds: timerDurationSecondsSchema,
+}).strict();
 
 export const activeTimerSchema = z.object({
   sessionId: idSchema,
-  kind: timerKindSchema,
-  category: focusCategorySchema.nullable(),
   startedAt: isoDateTimeSchema,
   endsAt: isoDateTimeSchema,
-  plannedSeconds: z.number().int().positive(),
-});
+  plannedSeconds: timerDurationSecondsSchema
+}).strict();;
+
 
 export const getTimerResponseSchema = z.object({
-  timer: activeTimerSchema.nullable(),
+  timer: activeTimerSchema.nullable(), //puede no haber ningun temporizador activo por eso null.
 });
 
 export const startTimerResponseSchema = z.object({
@@ -46,20 +31,22 @@ export const completeTimerRequestSchema = z.object({
 }).strict();
 
 
-//IMPORTANTE-> revisar que actualSeconds no supere plannedSeconds
+
 export const completedSessionSchema = z.object({
   sessionId: idSchema,
-  kind: timerKindSchema,
   status: z.literal('COMPLETED'),
   startedAt: isoDateTimeSchema,
   endedAt: isoDateTimeSchema,
-  plannedSeconds: z.number().int().positive(),
-  actualSeconds: z.number().int().nonnegative(), //comprobar que no supera planned seconds?
-});
+  plannedSeconds: timerDurationSecondsSchema,
+  actualSeconds: z.number().int().nonnegative(),
+}).strict().refine(
+  (session: { actualSeconds: number; plannedSeconds: number }) =>
+    session.actualSeconds <= session.plannedSeconds,
+  { message: 'actualSeconds cannot exceed plannedSeconds' },
+);
 
 export const completeTimerResponseSchema = z.object({
   session: completedSessionSchema,
-  //xp?
 });
 
 export const abandonTimerRequestSchema = z.object({
@@ -68,17 +55,21 @@ export const abandonTimerRequestSchema = z.object({
 
 export const abandonedSessionSchema = z.object({
   sessionId: idSchema,
-  kind: timerKindSchema,
   status: z.literal('ABANDONED'),
   startedAt: isoDateTimeSchema,
   endedAt: isoDateTimeSchema,
-  plannedSeconds: z.number().int().positive(),
-  actualSeconds: z.number().int().nonnegative(), //comprobar tambien?
-});
+  plannedSeconds: timerDurationSecondsSchema,
+  actualSeconds: z.number().int().nonnegative(), //que no super planned seconds??? o hay margen?
+}).strict().refine(
+  (session: { actualSeconds: number; plannedSeconds: number }) =>
+    session.actualSeconds <= session.plannedSeconds,
+  { message: 'actualSeconds cannot exceed plannedSeconds' },
+);
 
 export const abandonTimerResponseSchema = z.object({
   session: abandonedSessionSchema,
 });
+
 
 export type StartTimerRequest = z.infer<typeof startTimerRequestSchema>;
 export type ActiveTimer = z.infer<typeof activeTimerSchema>;

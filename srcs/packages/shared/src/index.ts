@@ -6,3 +6,4 @@ export * from './schemas/timer.js';
 export * from './schemas/tasks.js';
 export * from './schemas/notifications.js';
 export * from './schemas/socket.js';
+export * from './schemas/stats.js';

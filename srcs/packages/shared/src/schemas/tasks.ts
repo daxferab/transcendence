@@ -20,7 +20,8 @@ export const updateTaskRequestSchema = z.object({
   done: z.boolean().optional(),
   //position: z.number().int().nonnegative().optional(),
 }).strict().refine(
-  (value) => Object.keys(value).length > 0,
+  (value: { title?: string; done?: boolean }) => 
+    Object.keys(value).length > 0,
   { message: 'At least one field must be provided' },
 );
 

@@ -5,7 +5,7 @@ import { z } from "zod";
 export const registerRequestSchema = z.object({
   email: z.email().trim(),
   username: z.string().trim().min(1).max(30),
-  password: z.string().min(4).max(50),
+  password: z.string().min(10),
 }).strict();
 
 //en login no volvemos a comprobar longitud de contraseña
