@@ -19,11 +19,11 @@ const route = createBrowserRouter([
     element: <BaseLayout />,
     children: [
       { path: "/", element: <AuthScreen /> },
+      { path: "/dashboard/session", element: <TimerSession /> },
       {
         element: <AppLayout />,
         children: [
           { path: "/dashboard", element: <Dashboard /> },
-          { path: "/dashboard/session", element: <TimerSession /> },
           { path: "/profile", element: <Profile /> },
           { path: "/profile/edit", element: <EditProfile /> },
           { path: "/friends", element: <FriendsList /> },
