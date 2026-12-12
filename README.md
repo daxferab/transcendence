@@ -37,6 +37,7 @@ Create a .env file in /srcs with the same variables as .env.example (or change .
 [Customize a migration to include an unsupported feature](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/unsupported-database-features)
 [prisma migrate](https://www.prisma.io/docs/orm/v7/prisma-migrate/getting-started)
 [prisma deploy](https://www.prisma.io/docs/cli/deploy)
+[Seeding](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/seeding)
 
 ### [quickstart](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql)
 - [instantiate prisma client](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql#7-instantiate-prisma-client)
