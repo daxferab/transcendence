@@ -27,7 +27,9 @@ export default {
       "auth.or": "or",
 
       "footer.terms": "Terms of Service",
+      "footer.terms.content": "Terms content placeholder",
       "footer.policy": "Privacy Policy",
+      "footer.policy.content": "Policy content placeholder",
 
       "404.notfound": "404 Page Not Found",
       "404.return": "Return Home",
