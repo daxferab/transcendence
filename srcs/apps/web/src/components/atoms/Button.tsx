@@ -4,7 +4,7 @@ interface ButtonProps extends ComponentProps<"button"> {
   variant?: "orange" | "black";
 }
 
-const base = "p-2 text-secondary font-bold rounded-full cursor-pointer focus:outline-4 focus:-outline-offset-3";
+const base = "p-2 text-secondary font-bold rounded-full focus:outline-4 focus:-outline-offset-3";
 
 const colors = {
   orange: "bg-accent-500 hover:bg-accent-400 focus:bg-accent-400 focus:outline-accent-500",

@@ -23,4 +23,7 @@
   body {
     @apply bg-primary-200 font-mono;
   }
+  a, button {
+      @apply cursor-pointer;
+  }
 }
