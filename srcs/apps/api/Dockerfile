@@ -27,4 +27,4 @@ EXPOSE 3000
 # migrate deploy comprueba si hay migraciones pendientes y las aplica
 # necesitamos ejecutar desde sh para poder usar && pero el PID1 queda en sh
 # exec sustituye el proceso de sh con "node src/server.ts"
-CMD ["sh", "-c", "npx prisma migrate deploy && exec node src/server.ts"]
+CMD ["sh", "-c", "npx prisma migrate deploy && npx prisma db seed && exec node src/server.ts"]

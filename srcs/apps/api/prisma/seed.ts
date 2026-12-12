@@ -11,7 +11,7 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
 	const achivements = [
-		{code: 'FIRST_SESSION', xpReward: 10, icon: ''},
+		{code: 'FIRST_SESSION', xpReward: 10, icon: '/ruta/al/icono.png'},
 		{code: '10_HOURS', xpReward: 30, icon: ''},
 		{code: '50_HOURS', xpReward: 150, icon: ''},
 		{code: '100_HOURS', xpReward: 300, icon: ''},
