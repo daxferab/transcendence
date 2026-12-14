@@ -1,17 +1,16 @@
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
+import { GithubLogoIcon } from "@phosphor-icons/react/dist/ssr";
 
 import { isValidEmail, isValidPassword } from "./validators";
-import { GithubLogoIcon } from "@phosphor-icons/react/dist/ssr";
-import { Button, Title, Input, Card } from "../../components/atoms";
+import { Button, Card, Input, Title, Toggle } from "../../components/atoms";
 
 function AuthForm()
 {
   const { t } = useTranslation();
 
   // Log in / Register mode
-  const [mode, setMode] = useState("login");
-  const isRegister = mode == "register";
+  const [isRegister, setRegister] = useState(false);
 
   // Email and password validation
   const [email, setEmail] = useState("");
@@ -25,7 +24,7 @@ function AuthForm()
       <Title className="block text-center text-5xl mb-10">{t("app.name")}</Title>
       
       <form className="space-y-4 flex flex-col items-center">
-        <Button type="button" onClick={() => setMode(isRegister ? "login" : "register")}>Switch</Button>
+        <Toggle value={isRegister} onChange={setRegister}/>
         {isRegister && <Input type="text" placeholder={t("auth.username")} />}
         <Input type="email" placeholder={t("auth.email")} value={email} onChange={(e) => setEmail(e.target.value)} />
         {emailError && <p className="text-accent-500 text-sm">{emailError}</p>}
