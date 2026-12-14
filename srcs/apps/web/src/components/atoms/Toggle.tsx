@@ -13,7 +13,7 @@ function Toggle({ className = "", value, onChange, ...children }: ToggleProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="rounded-full bg-primary-200 p-1" {...children}>
+    <div className="rounded-full bg-primary-200" {...children}>
       <span>
         <Button type="button" variant={value ? "black" : "orange"} className="m-1" onClick={() => onChange(false)}>
           {t("toggle.login")}
