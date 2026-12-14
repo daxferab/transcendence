@@ -1,0 +1,25 @@
+{
+	"name": "api",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"generate": "prisma generate",
+  		"start": "node --import tsx src/server.ts",
+  		"typecheck": "tsc --noEmit",
+  		"lint": "oxlint"
+  },
+	"dependencies": {
+		"@prisma/adapter-pg": "^7.10.1",
+  	"@prisma/client": "^7.10.1",
+		"fastify": "^5.12.8",
+		"pg": "^8.23.1",
+		"tsx": "^4.23.15"
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.4",
+		"@types/pg": "^8.23.1",
+		"oxlint": "^1.95.0",
+		"prisma": "^7.10.1",
+		"typescript": "~7.0.2"
+	}
+}
