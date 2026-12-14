@@ -16,7 +16,7 @@ export default {
       "leaderboard.title": "leaderboard",
 
       "achievements.title": "achievements",
-      
+
       "auth.login.title": "login",
       "auth.login.submit": "log in",
       "auth.register.submit": "register",
@@ -33,6 +33,9 @@ export default {
 
       "404.notfound": "404 Page Not Found",
       "404.return": "Return Home",
+
+      "toggle.login": "Login",
+      "toggle.register": "Register",
     },
   },
 };
