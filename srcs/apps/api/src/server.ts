@@ -4,17 +4,15 @@
 
 // ESM
 import Fastify from 'fastify'
-import { prisma } from './lib/prisma.ts' // AÑADIDO
+import { prisma } from './lib/prisma.ts'
+import { registerRequestSchema } from "@transcendence/shared"
+import { validatorCompiler, type ZodTypeProvider } from 'fastify-type-provider-zod';
+
 
 const fastify = Fastify({
   logger: true,
-  trustProxy: true //  niginch hizo X-Forwarded-For $remote_addr;
+  trustProxy: true //  niginx hizo X-Forwarded-For $remote_addr;
 })
-
-// CommonJs
-//const fastify = require('fastify')({
-//  logger: true
-//})
 
 fastify.get('/api/health', async (request, reply) => {
   try {
@@ -35,6 +33,46 @@ fastify.all('/api/health/eco', async (request) => {
 		}
 })
 
+// En ejecucion: el servidor usará 'validatorCompiler' Zod, en lugar
+// de el por defecto 'JSON Schema'
+// Lo de compiler lleva a confusion, consiste en que durante la ejecucion,
+// crea un programa de validacion para cada esquema Zod. Ese programa
+// sera reutilizado en sucesivas llamadas.
+fastify.setValidatorCompiler(validatorCompiler);
+
+// Solo afecta a TypeScrypt, para visualizar bien en el IDE
+// devuelve la misma istancia de fastify, pero añade una capa de tipado,
+// para que se infieran los tipos en esquemas Zod al llamrlos
+const app = fastify.withTypeProvider<ZodTypeProvider>();
+
+app.post(
+	"/api/auth/register",
+	{schema: {body: registerRequestSchema }},
+	async (request, reply) => {
+		await prisma.user.create({
+			data: {
+				username: request.body.username,
+				email: request.body.email,
+				passwordHash: request.body.password
+			}
+		});
+		return reply.code(201).send();
+	}
+)
+
+
+/*fastify.post('/api/auth/register', async (request, reply) => {
+	const parsedBody = registerRequestSchema.safeParse(request.body);
+	if (!parsedBody.success)
+		return reply.code(400).send({ error: 'INVALID_REQUEST' });
+	await prisma.user.create({
+		data: {	username:	parsedBody.data.username,
+				email:		parsedBody.data.email }
+	})
+
+})*/
+
+//-----------------------------------------------------------------
 const start = async () => {
   try {
     await fastify.listen({ port: 3000, host: '0.0.0.0' })
