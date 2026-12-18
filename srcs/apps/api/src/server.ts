@@ -2,12 +2,18 @@
 	https://fastify.dev/docs/latest/Guides/Getting-Started/
 	Seccion "Your first server", versión async */
 
-// ESM
-import Fastify from 'fastify'
-import { prisma } from './lib/prisma.ts'
-import { registerRequestSchema } from "@transcendence/shared"
+// Imports Fastify
+import Fastify , { type FastifyError } from 'fastify'
 import { validatorCompiler, type ZodTypeProvider } from 'fastify-type-provider-zod';
 
+//imports prisma
+// - Con minuscula: el cliente.
+// - Con mayuscula: herramientas
+// si, hay que pulir el naming.
+import { prisma, Prisma } from './lib/prisma.ts'
+
+//imports project
+import { registerRequestSchema } from "@transcendence/shared"
 
 const fastify = Fastify({
   logger: true,
@@ -33,25 +39,6 @@ fastify.all('/api/health/eco', async (request) => {
 		}
 })
 
-// TO DO fastify.setErrorHandler, 
-// ¿Que hace ahora el servidor cuando hay un error no capturado?
-// - Envia todo el codigo de error al cliente.
-// ¿Por que lo hace?
-// - fastify aplica un ErrorHAndler por defecto a los handlers de los endpoints
-// TO DO: gestionarlo para enviar un mensage claro.
-//https://fastify.dev/docs/latest/Reference/Server/#seterrorhandler
-fastify.setErrorHandler(function (error, request, reply) {
-  if (error.validation || (error.statusCode && error.statusCode < 500)) {
-    return reply.code(error.statusCode).send(error.code)
-  }
-  this.log.error({ err: error }, 'unhandled error')
-  reply.status(500).send({
-    statusCode: 500,
-    error: 'Internal Server Error',
-    message: 'Internal Server Error'
-  })
-})
-
 // En ejecucion: el servidor usará 'validatorCompiler' Zod, en lugar
 // de el por defecto 'JSON Schema'
 // Lo de compiler lleva a confusion, consiste en que durante la ejecucion,
@@ -63,6 +50,17 @@ fastify.setValidatorCompiler(validatorCompiler);
 // devuelve la misma istancia de fastify, pero añade una capa de tipado,
 // para que se infieran los tipos en esquemas Zod al llamrlos
 const app = fastify.withTypeProvider<ZodTypeProvider>();
+
+app.setErrorHandler(function (error: FastifyError, request, reply) {
+	request.log.error(error);
+	if (error.validation) {
+		return reply.code(400).send({ error: 'INVALID_REQUEST' });
+	}
+	if (error.statusCode !== undefined && error.statusCode < 500) {
+		return reply.code(error.statusCode).send({ error: 'INVALID_REQUEST' });
+	}
+  return reply.code(500).send({ error: 'INTERNAL_ERROR' });
+});
 
 app.post(
 	"/api/auth/register",
@@ -77,27 +75,14 @@ app.post(
 				}
 			});
 			return reply.code(201).send();
-		} catch (error) {					// PROVISIONAL. Comprender esta otra forma: https://www.prisma.io/docs/orm/v7/reference/error-reference#prisma-client-query-engine
-			if (error.code && error.code === "P2002"){	// Error prisma, significa: se intento crear un registro repitiendo un campo marcado 'unique'
+		} catch (error) {																			// https://www.prisma.io/docs/orm/v7/reference/error-reference#prisma-client-query-engine
+			if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002"){	// Error prisma, significa: se intento crear un registro repitiendo un campo marcado 'unique'
 				return reply.code(409).send({error: "REGISTER_CONFLICT"});
-				
 			}
-			throw error;
+			throw error; // se encarga el errorHandler definido en linea 53
 		}
 	}
 )
-
-
-/*fastify.post('/api/auth/register', async (request, reply) => {
-	const parsedBody = registerRequestSchema.safeParse(request.body);
-	if (!parsedBody.success)
-		return reply.code(400).send({ error: 'INVALID_REQUEST' });
-	await prisma.user.create({
-		data: {	username:	parsedBody.data.username,
-				email:		parsedBody.data.email }
-	})
-
-})*/
 
 //-----------------------------------------------------------------
 const start = async () => {
