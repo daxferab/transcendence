@@ -33,6 +33,25 @@ fastify.all('/api/health/eco', async (request) => {
 		}
 })
 
+// TO DO fastify.setErrorHandler, 
+// ¿Que hace ahora el servidor cuando hay un error no capturado?
+// - Envia todo el codigo de error al cliente.
+// ¿Por que lo hace?
+// - fastify aplica un ErrorHAndler por defecto a los handlers de los endpoints
+// TO DO: gestionarlo para enviar un mensage claro.
+//https://fastify.dev/docs/latest/Reference/Server/#seterrorhandler
+fastify.setErrorHandler(function (error, request, reply) {
+  if (error.validation || (error.statusCode && error.statusCode < 500)) {
+    return reply.code(error.statusCode).send(error.code)
+  }
+  this.log.error({ err: error }, 'unhandled error')
+  reply.status(500).send({
+    statusCode: 500,
+    error: 'Internal Server Error',
+    message: 'Internal Server Error'
+  })
+})
+
 // En ejecucion: el servidor usará 'validatorCompiler' Zod, en lugar
 // de el por defecto 'JSON Schema'
 // Lo de compiler lleva a confusion, consiste en que durante la ejecucion,
@@ -49,14 +68,22 @@ app.post(
 	"/api/auth/register",
 	{schema: {body: registerRequestSchema }},
 	async (request, reply) => {
-		await prisma.user.create({
-			data: {
-				username: request.body.username,
-				email: request.body.email,
-				passwordHash: request.body.password
+		try {
+			await prisma.user.create({
+				data: {
+					username: request.body.username,
+					email: request.body.email,
+					passwordHash: request.body.password
+				}
+			});
+			return reply.code(201).send();
+		} catch (error) {					// PROVISIONAL. Comprender esta otra forma: https://www.prisma.io/docs/orm/v7/reference/error-reference#prisma-client-query-engine
+			if (error.code && error.code === "P2002"){	// Error prisma, significa: se intento crear un registro repitiendo un campo marcado 'unique'
+				return reply.code(409).send({error: "REGISTER_CONFLICT"});
+				
 			}
-		});
-		return reply.code(201).send();
+			throw error;
+		}
 	}
 )
 

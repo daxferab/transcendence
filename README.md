@@ -33,11 +33,14 @@ Create a .env file in /srcs with the same variables as .env.example (or change .
 - [Getting-Started](https://fastify.dev/docs/latest/Guides/Getting-Started/)
 - [trustProxy](https://fastify.dev/docs/latest/Reference/Server/#:~:text=trustProxy)
 - [Recomendations for nginx](https://fastify.dev/docs/latest/Guides/Recommendations/#nginx)
-## Prisma
-[Customize a migration to include an unsupported feature](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/unsupported-database-features)
-[prisma migrate](https://www.prisma.io/docs/orm/v7/prisma-migrate/getting-started)
-[prisma deploy](https://www.prisma.io/docs/cli/deploy)
-[Seeding](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/seeding)
+- The default validator and how to replace it: [Validation and Serialization](https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/)
+- Using Zod instead of JSON Schema: [Type Providers](https://fastify.dev/docs/latest/Reference/Type-Providers/)
 
-### [quickstart](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql)
-- [instantiate prisma client](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql#7-instantiate-prisma-client)
+## Prisma
+- [quickstart](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql)
+	- [instantiate prisma client](https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql#7-instantiate-prisma-client)
+- [Customize a migration to include an unsupported feature](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/unsupported-database-features)
+- [prisma migrate](https://www.prisma.io/docs/orm/v7/prisma-migrate/getting-started)
+- [prisma deploy](https://www.prisma.io/docs/cli/deploy)
+- [Seeding](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/seeding)
+- [Error handling](https://www.prisma.io/docs/orm/v7/prisma-client/debugging-and-troubleshooting/handling-exceptions-and-errors)
