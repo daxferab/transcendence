@@ -1,15 +1,17 @@
 import { useTranslation } from "react-i18next";
-import { Card } from "../components/atoms";
+import { Card, Title } from "../components/atoms";
 
 function Achievements() {
   const { t } = useTranslation();
+
   return (
-    <div className="flex items-center justify-center">
-      <Card className="w-1/4 min-w-100 max-w-xl">
-          <h1 className="block text-center text-5xl">
-            {t("achievements.title")}
-          </h1>
-      </Card>
+    <div className="m-10 min-h-0 flex flex-col gap-10">
+      <Title className="text-center text-5xl text-secondary">{t("achievements.title")}</Title>
+      <div className="flex flex-wrap overflow-y-auto scrollbar-none justify-center gap-5">
+        {Array.from({ length: 44 }, () => (
+          <Card className="h-20 w-30" />
+        ))}
+      </div>
     </div>
   );
 }
