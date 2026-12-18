@@ -21,7 +21,7 @@ function AuthForm()
 
   return (
     <Card className="w-1/4 min-w-100 max-w-xl">
-      <Title className="block text-center text-5xl mb-10">{t("app.name")}</Title>
+      <Title className="block text-5xl mb-10">{t("app.name")}</Title>
       
       <form className="space-y-4 flex flex-col items-center">
         <Toggle value={isRegister} onChange={setRegister}/>

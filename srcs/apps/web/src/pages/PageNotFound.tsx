@@ -7,7 +7,7 @@ function PageNotFound() {
   return (
     <div className="flex items-center justify-center">
       <Card className="w-1/4 min-w-100 max-w-xl flex flex-col items-center gap-4">
-        <Title className="block text-center text-5xl">
+        <Title className="block text-5xl">
           {t("404.notfound")}
         </Title>
         <Link to={"/"}>

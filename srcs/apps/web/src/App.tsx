@@ -12,7 +12,7 @@ import Profile from "./pages/Profile";
 import EditProfile from "./pages/EditProfile";
 import FriendsList from "./pages/FriendsList";
 import Leaderboard from "./pages/Leaderboard";
-import Achievements from "./pages/Achievements";
+import Achievements from "./pages/achievements/Achievements";
 
 const route = createBrowserRouter([
   {
