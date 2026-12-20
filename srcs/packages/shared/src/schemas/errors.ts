@@ -12,6 +12,9 @@ export const apiErrorCodeSchema = z.enum([
   'RATE_LIMITED',
   'INTERNAL_ERROR',
 
+  // Registro
+  'REGISTER_CONFLICT',
+
   // Temporizador
   'INVALID_TIMER_DURATION',
   'INVALID_TIMER_CATEGORY',

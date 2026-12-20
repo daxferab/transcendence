@@ -9,6 +9,7 @@
 		"lint": "oxlint"
 	},
 	"dependencies": {
+		"@fastify/cookie": "^11.1.6",
 		"@prisma/adapter-pg": "^7.10.1",
 		"@prisma/client": "^7.10.1",
 		"@transcendence/shared": "^1.0.0",

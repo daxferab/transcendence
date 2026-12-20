@@ -44,3 +44,8 @@ Create a .env file in /srcs with the same variables as .env.example (or change .
 - [prisma deploy](https://www.prisma.io/docs/cli/deploy)
 - [Seeding](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/seeding)
 - [Error handling](https://www.prisma.io/docs/orm/v7/prisma-client/debugging-and-troubleshooting/handling-exceptions-and-errors)
+
+## Node.js
+#### Crypto
+Universally Unique Identifier generator: [randomUUID](https://nodejs.org/api/crypto.html#cryptorandomuuidoptions)
+Login token hash [Class: Hash](https://nodejs.org/api/crypto.html#class-hash), 
