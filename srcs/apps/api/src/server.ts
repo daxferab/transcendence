@@ -4,7 +4,11 @@ import Fastify , { type FastifyError } from 'fastify'
 import { validatorCompiler, type ZodTypeProvider } from 'fastify-type-provider-zod';
 import type { FastifyCookieOptions } from '@fastify/cookie'
 import cookie from '@fastify/cookie'
+import { prisma } from './lib/prisma.ts'
+// ./modules:
 import { authRoutes } from './modules/auth/routes.ts'
+
+
 
 const fastify = Fastify({
   logger: true,
@@ -40,6 +44,9 @@ app.register(cookie, {
   parseOptions: {}
 } as FastifyCookieOptions);
 
+// registramos rutas de /register y /login:
+app.register(authRoutes);
+
 app.setErrorHandler(function (error: FastifyError, request, reply) {
 	request.log.error(error);
 	if (error.validation) {
@@ -51,8 +58,7 @@ app.setErrorHandler(function (error: FastifyError, request, reply) {
   return reply.code(500).send({ error: 'INTERNAL_ERROR' });
 });
 
-// registramos rutas de /register y /login:
-app.register(authRoutes);
+
 
 //-----------------------------------------------------------------
 const start = async () => {
@@ -63,10 +69,17 @@ const start = async () => {
     process.exit(1)
   }
 }
-start()
 
-// No hay una forma de manejar sigterm
-// cuando detengamos el contenedor supongo que morira el server.
-// Si justo en ese momento estaba escribiendo en la abse de datos
-// que magia saldra de eso ¿?
-// Esto requiere. ATENCION URGENTE 
+//	Manejo de señales:
+//		Handler de apagado
+async function closeServer() {
+	fastify.log.info('Closing server...');
+	await fastify.close();
+	await prisma.$disconnect();
+	process.exit(0);
+}
+//		Captura de señales
+process.on('SIGTERM', closeServer);
+process.on('SIGINT', closeServer);
+
+start();

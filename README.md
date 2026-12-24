@@ -47,5 +47,6 @@ Create a .env file in /srcs with the same variables as .env.example (or change .
 
 ## Node.js
 #### Crypto
-Universally Unique Identifier generator: [randomUUID](https://nodejs.org/api/crypto.html#cryptorandomuuidoptions)
-Login token hash [Class: Hash](https://nodejs.org/api/crypto.html#class-hash), 
+- Universally Unique Identifier generator: [randomUUID](https://nodejs.org/api/crypto.html#cryptorandomuuidoptions)
+- Login token hash [Class: Hash](https://nodejs.org/api/crypto.html#class-hash)
+- [Signal events](https://nodejs.org/api/process.html#signal-events)
