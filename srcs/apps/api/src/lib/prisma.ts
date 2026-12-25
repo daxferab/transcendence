@@ -6,11 +6,11 @@ https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql#7-instantiate-pri
 
 // import "dotenv/config"; Docker establece el .env
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../generated/prisma/client.ts";
+import { PrismaClient , Prisma } from "../generated/prisma/client.ts";
 
 const connectionString = `${process.env.DATABASE_URL}`;
 
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
-export { prisma };
+export { prisma , Prisma};

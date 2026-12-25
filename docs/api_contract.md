@@ -45,7 +45,8 @@ The root route (`/`) contains registration and login. A logged-in user visiting 
 | `GET /api/auth/oauth` | Start GitHub OAuth |
 | `GET /api/auth/oauth/callback` | Handle the GitHub OAuth callback |
 
-Registration requires a password with at least 10 characters. Login failures use the same `INVALID_CREDENTIALS` response for an unknown email and a wrong password. Login is limited to five attempts per minute for each IP and normalized email combination.
+Registration requires a password between 10 and 64 characters long. Login failures use the same `INVALID_CREDENTIALS` response for an unknown email and a wrong password. Login is limited to five attempts per minute for each IP and normalized email combination.
+Username only allows characters a-z 0-9 and '_'
 
 OAuth uses a `state` value to protect against CSRF. If a GitHub email already belongs to an account with a password, do not link the accounts automatically; ask the user to sign in with that account.
 
