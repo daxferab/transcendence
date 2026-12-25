@@ -1,7 +1,9 @@
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import type { FastifyInstance, FastifyReply } from 'fastify'
+import * as argon2 from 'argon2'
+
 // imports node
-import {  createHash, randomUUID } from 'node:crypto';
+import {  createHash, randomUUID } from 'node:crypto'
 
 // imports prisma
 	// - Con minuscula: el cliente.
@@ -40,7 +42,7 @@ export async function authRoutes(fastify: FastifyInstance) {
 					data: {
 						username: request.body.username,
 						email: request.body.email,
-						passwordHash: request.body.password
+						passwordHash: await argon2.hash(request.body.password)
 					}
 				});
 				await createSession(currentUser.id, reply);
@@ -60,17 +62,18 @@ export async function authRoutes(fastify: FastifyInstance) {
 		{schema: {body: loginRequestSchema}},
 		async (request, reply) => {
 				const currentUser = await prisma.user.findUnique({
-					where:{
-						email: request.body.email,
-						passwordHash: request.body.password
-				}});
+					where:{ email: request.body.email }});
 				request.log.info(currentUser);
-				if (!currentUser) {
+				// Si no encuentra usuario con ese correo
+				// o no hay contraseña (podria haberse registrado con OAuth)
+				// o la contraseña es incorrecta
+				if (!currentUser ||
+					!currentUser.passwordHash ||
+					! await argon2.verify(currentUser.passwordHash, request.body.password)) {
 					return reply.code(401).send({ "error": "INVALID_CREDENTIALS" });
 				}
 				await createSession(currentUser.id, reply);
 				return reply.send();
-				//
 			}
 	);
 
@@ -79,9 +82,9 @@ export async function authRoutes(fastify: FastifyInstance) {
 		async (request, reply) => {
 			const user = await whoAreYou(request.cookies.sessionCookie);
 			if (user === null) {
-				return reply.code(401).send({error: "UNAUTHENTICATED"})}
+				return reply.code(200).send({ "user": null }); } // revisar contrato, quiza mejor 401 'UNAUTENTICATED'
 			else { 
-				return reply.code(201).send(user); }
+				return reply.code(200).send(user); }
 		}
 	);
 }
