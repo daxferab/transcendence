@@ -63,7 +63,7 @@ export async function authRoutes(fastify: FastifyInstance) {
 		async (request, reply) => {
 				const currentUser = await prisma.user.findUnique({
 					where:{ email: request.body.email }});
-				request.log.info(currentUser);
+				request.log.info(currentUser); // DEBUG BORAR
 				// Si no encuentra usuario con ese correo
 				// o no hay contraseña (podria haberse registrado con OAuth)
 				// o la contraseña es incorrecta
@@ -86,5 +86,22 @@ export async function authRoutes(fastify: FastifyInstance) {
 			else { 
 				return reply.code(200).send(user); }
 		}
+	);
+
+	app.post(
+		"/api/auth/logout",
+		async (request, reply) => {
+			const sessionCookie = request.cookies.sessionCookie;
+			if (sessionCookie === undefined)
+				return reply.code(404).send(`RESOURCE_NOT_FOUND`); //quiza pensar en algo mas especifico
+			const hashedToken = createHash('sha256').update(sessionCookie).digest('hex');
+			try{
+				await prisma.session.delete({
+					where: { tokenHash: hashedToken}
+				});
+				return reply.code(204).send();
+			}catch {return reply.code(404).send(`RESOURCE_NOT_FOUND`);}  //quiza pensar en algo mas especifico
+		}
+	
 	);
 }
