@@ -4,6 +4,8 @@
 	"scripts": {
 		"lint": "npm run lint --workspaces --if-present",
 		"build": "npm run build --workspaces --if-present"
+	},
+	"overrides": {
+    "react-router": { "cookie": "^1.0.1" }
 	}
-
 }
